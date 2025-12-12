@@ -1,0 +1,42 @@
+{
+  "name": "pose-extraction-backend",
+  "version": "1.0.0",
+  "description": "Backend application for processing images to extract keypoints using MediaPipe Pose",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "migrate": "node src/utils/dbMigration.js",
+    "backup": "node src/utils/manualBackup.js",
+    "test-setup": "node src/utils/testSetup.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "multer": "^1.4.5-lts.1",
+    "sequelize": "^6.35.2",
+    "pg": "^8.11.3",
+    "mongoose": "^8.0.3",
+    "dotenv": "^16.3.1",
+    "joi": "^17.11.0",
+    "cors": "^2.8.5",
+    "node-cron": "^3.0.2",
+    "archiver": "^6.0.1",
+    "nodemailer": "^6.9.7",
+    "@sendgrid/mail": "^8.1.0",
+    "child_process": "^1.0.2",
+    "winston": "^3.11.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  },
+  "keywords": [
+    "mediapipe",
+    "pose-detection",
+    "nodejs",
+    "express",
+    "postgresql",
+    "mongodb"
+  ],
+  "author": "Developer",
+  "license": "MIT"
+}

@@ -1,0 +1,221 @@
+{
+  "info": {
+    "_postman_id": "pose-extraction-api-collection",
+    "name": "Pose Extraction API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Image Processing",
+      "item": [
+        {
+          "name": "Upload Image and Extract Pose",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "image",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/extract-pose",
+              "host": ["{{base_url}}"],
+              "path": ["api", "extract-pose"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Keypoints CRUD",
+      "item": [
+        {
+          "name": "Create Keypoints",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"image_id\": \"unique-image-id\",\n  \"keypoints\": [\n    {\n      \"x\": 0.5,\n      \"y\": 0.3,\n      \"z\": 0.1,\n      \"visibility\": 0.9\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/keypoints",
+              "host": ["{{base_url}}"],
+              "path": ["api", "keypoints"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Keypoints",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/keypoints",
+              "host": ["{{base_url}}"],
+              "path": ["api", "keypoints"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Keypoints by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/keypoints/{{keypoint_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "keypoints", "{{keypoint_id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Keypoints",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"keypoints\": [\n    {\n      \"x\": 0.6,\n      \"y\": 0.4,\n      \"z\": 0.2,\n      \"visibility\": 0.8\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/keypoints/{{keypoint_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "keypoints", "{{keypoint_id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Keypoints",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/keypoints/{{keypoint_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "keypoints", "{{keypoint_id}}"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Images CRUD",
+      "item": [
+        {
+          "name": "Get All Images Metadata",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/images",
+              "host": ["{{base_url}}"],
+              "path": ["api", "images"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Image by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/images/{{image_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "images", "{{image_id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Image Metadata",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"metadata\": {\n    \"customField\": \"customValue\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/images/{{image_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "images", "{{image_id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Image",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/images/{{image_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "images", "{{image_id}}"]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [""]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [""]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "keypoint_id",
+      "value": ""
+    },
+    {
+      "key": "image_id",
+      "value": ""
+    }
+  ]
+}
