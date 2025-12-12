@@ -187,7 +187,4 @@ Run tests with:
 npm test
 ```
 
-## License
 
-MIT# backend
-# backend
